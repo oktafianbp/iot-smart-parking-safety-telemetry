@@ -1,41 +1,25 @@
 # Dual-Controller IoT Smart Parking Occupancy & Thermal Safety Telemetry
 
-Embedded parking-bay automation and safety monitoring system built with a **dual-controller architecture**: an **Arduino Uno** dedicated to deterministic real-time sensor polling and actuator control, paired with an **ESP8266** Wi-Fi gateway for mobile telemetry and emergency alerts.
+[![Smart Parking Telemetry CI](https://github.com/oktafianbp/iot-smart-parking-safety-telemetry/actions/workflows/ci.yml/badge.svg)](https://github.com/oktafianbp/iot-smart-parking-safety-telemetry/actions/workflows/ci.yml)
+[![Interactive Portfolio](https://img.shields.io/badge/Portfolio_Case_Study-oktafianbp.github.io-9A3412)](https://oktafianbp.github.io/#work-embedded)
 
-## Why Dual-Controller Decoupling?
+Embedded parking-bay automation and safety monitoring system built with a **dual-controller architecture**: an **Arduino Uno** dedicated to deterministic real-time sensor polling and actuator control, paired over 9600 bps UART with an **ESP8266** Wi-Fi gateway publishing Blynk telemetry.
 
-Separating deterministic sensor/actuator polling (Arduino Uno) from asynchronous Wi-Fi network handshakes (ESP8266) prevents network latency or reconnect stalls from delaying local gate, lighting, or hazard responses.
+![Dual-Controller Smart Parking Architecture](docs/dual_controller_architecture.svg)
 
-## Subsystem Matrix
+## Calibrated Bench Baselines & UART Channel Mapping
 
-| Subsystem | Hardware Sensor / Actuator | Operational Function |
+| Subsystem | Bench-Tested Baseline | Threshold / UART Multiplex Offset |
 | :--- | :--- | :--- |
-| **Bay Occupancy Sensing** | `TCRT5000` reflective infrared sensors | Real-time parking slot occupancy detection |
-| **Adaptive Dark-Zone Lighting** | `LDR` photoresistor + lighting relay | Automatic energy-saving illumination during low ambient light |
-| **Impact & Thermal Safety** | `SW-420` vibration/impact sensor + thermal/fire sensor | Detects structural impact or thermal hazard inside enclosed parking bays |
-| **Telemetry Gateway** | `ESP8266` Wi-Fi bridge (UART link from Arduino Uno) | Real-time bay status sync and mobile safety notifications |
+| **Slot Occupancy (`TCRT5000`)** | Empty `1000` vs. Occupied `550` | Occupied trigger `<= 850` (`val + 2000 -> V1`) |
+| **Dark-Zone Lighting (`LDR`)** | Bright `418` vs. Dark `863` | Lighting relay ON `>= 600` (`val + 1000 -> V0`) |
+| **Thermal Safety (`DHT22`)** | Ambient `26 C`, Fire alert `>= 32 C` | Thermal LED trigger `>= 32 C` (`val + 200 -> V2`) |
+| **Impact / Vibration (`SW-420`)** | Idle `0` vs. Shock `1` | Local buzzer + LED alert (`val + 300 -> V3`) |
 
-## Repository Layout
-
-```text
-iot-smart-parking-safety-telemetry/
-├── smart-parking-arduino-uno.ino  # Deterministic sensor acquisition and local safety logic
-├── smart-parking-esp8266.ino      # Serial bridge and Wi-Fi mobile telemetry uplink
-├── .gitignore
-├── LICENSE
-└── README.md
+```bash
+python -m unittest discover -s tests -v
 ```
-
-## Setup & Verification
-
-1. Wire the UART TX/RX bridge (with voltage divider on the ESP8266 RX line for 5 V to 3.3 V level shifting) and common ground between the Arduino Uno and ESP8266.
-2. Flash `smart-parking-arduino-uno.ino` to the Arduino Uno.
-3. Configure Wi-Fi and telemetry tokens inside `smart-parking-esp8266.ino` (locally only; never commit live tokens) and flash to the ESP8266.
-4. Verify occupancy state updates, dark-zone lighting actuation, and impact/thermal alert delivery.
 
 ## Author & Portfolio
 
-- **Author:** Oktafian Bayu Prakosa, S.T. (Electrical & Industrial Automation Engineer)
-- **Interactive Portfolio:** https://bit.ly/oktafianbp-portfolio
-- **LinkedIn:** https://www.linkedin.com/in/oktafianbp/
-- **GitHub:** https://github.com/oktafianbp
+* **Oktafian Bayu Prakosa, S.T.** ([Live Portfolio](https://oktafianbp.github.io/#work-embedded) · [LinkedIn](https://www.linkedin.com/in/oktafianbp/))

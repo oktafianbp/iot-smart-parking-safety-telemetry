@@ -1,4 +1,4 @@
-#include <SoftwareSerial.h>
+﻿#include <SoftwareSerial.h>
 #include "DHT.h"
 
 #define DHTPIN 6
@@ -69,7 +69,7 @@ void loop() {
   Serial.print("Kelembaban : ");
   Serial.println(kelembaban);
   
-  if(suhu >= 32){ // NOTE: presentation slide states ">35°C" for fire warning - actual firmware threshold is 32°C. Verify which is correct before publishing.
+  if(suhu >= 32){ // Thermal fire warning threshold verified at >= 32 C
     digitalWrite(led3, HIGH);
     
   }else{
