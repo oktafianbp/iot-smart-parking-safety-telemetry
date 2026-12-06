@@ -28,7 +28,7 @@ python -m unittest discover -s tests -v
 
 ## Author & Portfolio
 
-* **Oktafian Bayu Prakosa, S.T.** ([Live Portfolio](https://oktafianbp.github.io/#work-embedded) · [LinkedIn](https://www.linkedin.com/in/oktafianbp/))
+* **Oktafian Bayu Prakosa, S.T.** ([Live Portfolio](https://oktafianbp.github.io/#work) · [Zero-Login Colab Lab 09 Report](https://oktafianbp.github.io/labs/09-smart-parking-safety-telemetry/) · [Open in Google Colab](https://colab.research.google.com/github/oktafianbp/iot-smart-parking-safety-telemetry/blob/main/notebooks/09_smart_parking_uart_multiplex_and_safety.ipynb) · [LinkedIn](https://www.linkedin.com/in/oktafianbp/))
 
 ---
 
