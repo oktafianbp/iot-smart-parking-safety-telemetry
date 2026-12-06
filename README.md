@@ -1,7 +1,13 @@
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/header-light.svg">
+  <img alt="Dual-Controller Smart Parking & Thermal Safety Telemetry" src="assets/header-light.svg" width="880">
+</picture>
+
 # Dual-Controller IoT Smart Parking Occupancy & Thermal Safety Telemetry
 
 [![Smart Parking Telemetry CI](https://github.com/oktafianbp/iot-smart-parking-safety-telemetry/actions/workflows/ci.yml/badge.svg)](https://github.com/oktafianbp/iot-smart-parking-safety-telemetry/actions/workflows/ci.yml)
-[![Interactive Portfolio](https://img.shields.io/badge/Portfolio_Case_Study-oktafianbp.github.io-9A3412)](https://oktafianbp.github.io/#work-embedded)
+[![Interactive Portfolio](https://img.shields.io/badge/Portfolio_Case_Study-oktafianbp.github.io-047857)](https://oktafianbp.github.io/#work-embedded)
 
 Embedded parking-bay automation and safety monitoring system built with a **dual-controller architecture**: an **Arduino Uno** dedicated to deterministic real-time sensor polling and actuator control, paired over 9600 bps UART with an **ESP8266** Wi-Fi gateway publishing Blynk telemetry.
 
@@ -23,3 +29,20 @@ python -m unittest discover -s tests -v
 ## Author & Portfolio
 
 * **Oktafian Bayu Prakosa, S.T.** ([Live Portfolio](https://oktafianbp.github.io/#work-embedded) · [LinkedIn](https://www.linkedin.com/in/oktafianbp/))
+
+---
+
+## Architecture Overview
+
+```mermaid
+flowchart LR
+  UNO["Arduino Uno<br/>TCRT5000 + LDR + SW-420 + DHT22"] -->|"Local Actuation"| LED["Lighting Relay + Thermal/Shock Alarm"]
+  UNO -->|"9600bps UART Multiplex"| ESP["ESP8266 Gateway -> Blynk App"]
+```
+
+## Governance, Decisions & Dual-Forge Mirror
+
+* **Architecture Decision Record:** [ADR 0001](docs/adr/0001-architecture.md)
+* **Security & Changelog:** [SECURITY.md](SECURITY.md) | [CHANGELOG.md](CHANGELOG.md)
+* **GitLab Dual-Forge Profile:** [gitlab.com/oktafianbp](https://gitlab.com/oktafianbp) (automated push sync via `.github/workflows/mirror-gitlab.yml`)
+
