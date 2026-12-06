@@ -46,3 +46,23 @@ flowchart LR
 * **Security & Changelog:** [SECURITY.md](SECURITY.md) | [CHANGELOG.md](CHANGELOG.md)
 * **GitLab Dual-Forge Profile:** [gitlab.com/oktafianbp](https://gitlab.com/oktafianbp) (automated push sync via `.github/workflows/mirror-gitlab.yml`)
 
+<!-- DIATAXIS_V7_START -->
+---
+
+## 1. Tutorial (Quickstart)
+
+1. Inspect calibrated IR TCRT5000 (`1000` free vs `550` occupied) & DHT22 (`>= 32 C`) thresholds.
+2. Run `python -m unittest discover -s tests -v` locally.
+## 2. How-To Guides
+
+- Copy `secrets.h.example` for ESP8266 UART gateway credentials.
+- Verify UART baud synchronization between Arduino Uno sensor collector and ESP8266 MQTT uploader.
+
+## 3. Reference
+
+- `tests/` automated baseline verifier
+- `secrets.h.example` placeholder header
+## 4. Explanation
+
+Offloading noisy analog/IR sensor polling to the Arduino Uno 5V ADC while reserving ESP8266 purely for Wi-Fi transmission prevents brownout resets on dual-MCU bench rigs.
+<!-- DIATAXIS_V7_END -->
