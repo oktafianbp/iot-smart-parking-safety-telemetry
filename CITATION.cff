@@ -1,11 +1,13 @@
 cff-version: 1.2.0
 title: "Dual-Controller IoT Smart Parking Occupancy & Thermal Safety Telemetry"
-message: "If you reference this engineering architecture or verification suite, please cite it as below."
+message: "If you reference this engineering architecture or verification suite, please cite this metadata."
 type: software
 authors:
   - family-names: "Prakosa"
     given-names: "Oktafian Bayu"
     email: "ooktafian77@gmail.com"
 repository-code: "https://github.com/oktafianbp/iot-smart-parking-safety-telemetry"
-date-released: "2026-12-06"
+url: "https://oktafianbp.github.io/projects/smart-parking-telemetry/"
+date-released: "2026-12-21"
 license: "MIT"
+abstract: "Dual-controller Arduino Uno and ESP8266 NodeMCU smart parking bay automation and thermal safety telemetry over 9,600 bps integer-offset UART (TCRT5000 occupancy, LDR dark-zone lighting, SW-420 impact, DHT22 >= 32 °C thermal alarm)."
