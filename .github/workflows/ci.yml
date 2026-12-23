@@ -19,3 +19,29 @@ jobs:
           python-version: '3.12'
       - name: Run UART Channel Protocol & Threshold Tests
         run: python -m unittest discover -s tests -v
+
+  compile-firmware:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - name: Setup Arduino CLI
+        uses: arduino/setup-arduino-cli@b3cda96fddef6af6c56b4c5efb5c47e2357935db # v2
+      - name: Install Arduino AVR & ESP8266 Cores and Libraries
+        run: |
+          arduino-cli config init --overwrite
+          arduino-cli config add board_manager.additional_urls https://arduino.esp8266.com/stable/package_esp8266com_index.json
+          arduino-cli core update-index
+          arduino-cli core install arduino:avr esp8266:esp8266
+          arduino-cli lib install "DHT sensor library" "Adafruit Unified Sensor" "Blynk"
+      - name: Compile Arduino Uno Sensor Node Firmware
+        run: |
+          mkdir -p /tmp/fw_build/smart-parking-arduino-uno
+          sed '1s/^\xEF\xBB\xBF//' smart-parking-arduino-uno.ino > /tmp/fw_build/smart-parking-arduino-uno/smart-parking-arduino-uno.ino
+          [ -f secrets.h.example ] && cp secrets.h.example /tmp/fw_build/smart-parking-arduino-uno/secrets.h || true
+          arduino-cli compile --fqbn arduino:avr:uno /tmp/fw_build/smart-parking-arduino-uno
+      - name: Compile ESP8266 NodeMCU Gateway Firmware
+        run: |
+          mkdir -p /tmp/fw_build/smart-parking-esp8266
+          cp smart-parking-esp8266.ino /tmp/fw_build/smart-parking-esp8266/
+          [ -f secrets.h.example ] && cp secrets.h.example /tmp/fw_build/smart-parking-esp8266/secrets.h || true
+          arduino-cli compile --fqbn esp8266:esp8266:nodemcuv2 /tmp/fw_build/smart-parking-esp8266
